@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaun Banega Crorepati - Quiz Game</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Montserrat:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="app-container">
+
+        <!-- --- 1. WELCOME SCREEN --- -->
+        <section id="welcome-screen" class="screen active">
+            <div class="kbc-logo-container">
+                <div class="kbc-outer-ring">
+                    <div class="kbc-inner-ring">
+                        <h1>KAUN BANEGA</h1>
+                        <h2 class="gold-glow">CROREPATI</h2>
+                        <span class="subtitle">QUIZ GAME</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="welcome-input-panel">
+                <label for="player-name">ENTER YOUR NAME</label>
+                <input type="text" id="player-name" value="Player" autocomplete="off">
+            </div>
+
+            <div class="welcome-buttons">
+                <button id="start-btn" class="kbc-btn">START GAME</button>
+                <button id="show-leaderboard-btn" class="kbc-btn">LEADERBOARD</button>
+            </div>
+        </section>
+
+        <!-- --- 2. GAME SCREEN --- -->
+        <section id="game-screen" class="screen">
+            <div class="game-layout">
+                <!-- Main Gameplay Area (Left) -->
+                <div class="gameplay-area">
+                    <!-- Lifelines Header -->
+                    <div class="lifelines-header">
+                        <h3>LIFELINES</h3>
+                        <div class="lifelines-row">
+                            <button id="ll-5050" class="ll-btn">50:50</button>
+                            <button id="ll-poll" class="ll-btn">Audience Poll</button>
+                            <button id="ll-doubledip" class="ll-btn">Double Dip</button>
+                            <button id="ll-flip" class="ll-btn">Flip Question</button>
+                        </div>
+                    </div>
+
+                    <!-- Timer and Question -->
+                    <div class="question-container">
+                        <!-- Custom Circular Timer -->
+                        <div id="timer-box">
+                            <svg class="timer-svg" viewBox="0 0 100 100">
+                                <circle class="timer-bg" cx="50" cy="50" r="45"></circle>
+                                <circle id="timer-progress" cx="50" cy="50" r="45" stroke-dasharray="282.7" stroke-dashoffset="0"></circle>
+                            </svg>
+                            <span id="timer-text">30</span>
+                        </div>
+
+                        <!-- Question Hexagon Box -->
+                        <div class="kbc-hexagon-box question-box">
+                            <p id="question-text">Loading question...</p>
+                        </div>
+                    </div>
+
+                    <!-- Options Grid -->
+                    <div class="options-grid">
+                        <div id="opt-A" class="option-card" data-option="A">
+                            <span class="option-label">A:</span> <span class="option-val">Option A</span>
+                        </div>
+                        <div id="opt-B" class="option-card" data-option="B">
+                            <span class="option-label">B:</span> <span class="option-val">Option B</span>
+                        </div>
+                        <div id="opt-C" class="option-card" data-option="C">
+                            <span class="option-label">C:</span> <span class="option-val">Option C</span>
+                        </div>
+                        <div id="opt-D" class="option-card" data-option="D">
+                            <span class="option-label">D:</span> <span class="option-val">Option D</span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Controls -->
+                    <div class="controls-row">
+                        <button id="walkaway-btn" class="action-btn red-btn">QUIT / WALK AWAY</button>
+                        <p id="status-message">Select an option and click LOCK ANSWER</p>
+                        <button id="lock-btn" class="action-btn gold-btn disabled" disabled>LOCK ANSWER</button>
+                    </div>
+                </div>
+
+                <!-- Money Tree Sidebar (Right) -->
+                <aside class="money-tree-sidebar">
+                    <h3>MONEY TREE</h3>
+                    <div id="money-tree" class="money-tree-list">
+                        <!-- Filled dynamically by JavaScript -->
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- --- 3. AUDIENCE POLL MODAL --- -->
+        <div id="poll-modal" class="modal-overlay">
+            <div class="modal-content">
+                <h2>AUDIENCE POLL RESULTS</h2>
+                <div class="poll-chart">
+                    <div class="poll-bar-container">
+                        <div class="poll-bar-fill" id="bar-A" style="height: 0%;">
+                            <span class="poll-percentage">0%</span>
+                        </div>
+                        <span class="poll-label">Option A</span>
+                    </div>
+                    <div class="poll-bar-container">
+                        <div class="poll-bar-fill" id="bar-B" style="height: 0%;">
+                            <span class="poll-percentage">0%</span>
+                        </div>
+                        <span class="poll-label">Option B</span>
+                    </div>
+                    <div class="poll-bar-container">
+                        <div class="poll-bar-fill" id="bar-C" style="height: 0%;">
+                            <span class="poll-percentage">0%</span>
+                        </div>
+                        <span class="poll-label">Option C</span>
+                    </div>
+                    <div class="poll-bar-container">
+                        <div class="poll-bar-fill" id="bar-D" style="height: 0%;">
+                            <span class="poll-percentage">0%</span>
+                        </div>
+                        <span class="poll-label">Option D</span>
+                    </div>
+                </div>
+                <button id="close-poll-btn" class="kbc-btn">CLOSE</button>
+            </div>
+        </div>
+
+        <!-- --- 4. LEADERBOARD SCREEN --- -->
+        <section id="leaderboard-screen" class="screen">
+            <h1 class="gold-glow">LEADERBOARD</h1>
+            <div class="leaderboard-panel">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>RANK</th>
+                            <th>PLAYER</th>
+                            <th>WINNINGS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="screen-footer">
+                <button id="back-to-menu-btn" class="kbc-btn">BACK TO MENU</button>
+            </div>
+        </section>
+
+        <!-- --- 5. GAMEOVER SCREEN --- -->
+        <section id="gameover-screen" class="screen">
+            <div class="gameover-content">
+                <h1 id="gameover-title" class="gold-glow">GAME OVER</h1>
+                <p id="gameover-message">You answered incorrectly.</p>
+
+                <div class="winnings-showcase">
+                    <span class="showcase-title">FINAL EARNINGS</span>
+                    <h2 id="final-earnings-display">₹0</h2>
+                    <p id="final-player-name">Player: </p>
+                </div>
+
+                <div class="gameover-buttons">
+                    <button id="play-again-btn" class="kbc-btn">PLAY AGAIN</button>
+                    <button id="menu-btn" class="kbc-btn">MAIN MENU</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Main JavaScript App -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
